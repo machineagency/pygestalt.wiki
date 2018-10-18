@@ -5,6 +5,7 @@ Create udev rules for the RS485 FTDI Cable so we don't need to run **sudo** to t
 ```
 SUBSYSTEMS=="usb", KERNEL=="ttyUSB*", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", MODE="0666", SYMLINK+="ftdi"
 ```
+Save them in **/etc/udev/rules.d** with a valid name. (I chose 10-ftdi.rules)
 
 If the cable is already plugged in, reload udev rules from the terminal:
 
