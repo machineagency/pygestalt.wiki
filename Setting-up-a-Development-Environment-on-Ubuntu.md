@@ -10,7 +10,7 @@ Save them in **/etc/udev/rules.d** with a valid name. (I chose 10-ftdi.rules)
 If the cable is already plugged in, reload udev rules from the terminal:
 
 ```
-sudo udevadm trigger
+sudo udevadm trigger[ 6530.546278] usb 1-1.3: rejected 1 configuration due to insufficient available bus power
 ```
 
 Create a python environment for this project:
@@ -32,3 +32,13 @@ pip install pyserial
 ```
 
 Plug in your nodes, and you're ready to run!
+
+## Bugs?
+
+If your pc does not detect the cable, check to make sure that the usb hub is sufficiently powered.
+
+If **lsusb** shows the following result:
+```
+[ 6530.546278] usb 1-1.3: rejected 1 configuration due to insufficient available bus power
+```
+You may need to get an externally-powered usb hub.
